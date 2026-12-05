@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D&amp;D Gartenservice – Gartenhilfe in Hannover</title>
+<meta name="description" content="D&amp;D Gartenservice: Schüler-Gartenhilfe in Hannover. Rasen mähen, Hecken schneiden, Laub, Schnee räumen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;500;600;700&amp;family=Kalam:wght@700&amp;display=swap">
+<style>
+body{margin:0;background:#f6f3ea}
+*{box-sizing:border-box}
+a{color:#1e4a1f}a:hover{color:#0f2e18}
+input,textarea,select,button{font:inherit}
+input,textarea,select{font-size:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a6d46a;outline-offset:3px}
+h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;letter-spacing:-0.01em}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+.plus{transition:transform .25s ease}
+input[type=range]{accent-color:#a6d46a}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1760px)}}
+@keyframes mow{from{transform:translateX(-240px)}to{transform:translateX(1680px)}}
+@keyframes push{from{transform:translateX(1680px)}to{transform:translateX(-280px)}}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes flut{0%,100%{transform:translate(0,0)}25%{transform:translate(70px,-40px)}50%{transform:translate(140px,6px)}75%{transform:translate(60px,34px)}}
+@keyframes wing{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.2)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fall{from{transform:translate(0,-60px)}to{transform:translate(-50px,900px)}}
+@keyframes leaf{from{transform:translate(0,-30px) rotate(0)}to{transform:translate(-140px,420px) rotate(600deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes chug{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes smoke{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-30px,-80px) scale(1.6)}}
+.cloud{animation:drift 70s linear infinite}.cloud.b{animation-duration:95s;animation-delay:-50s}.cloud.c{animation-duration:80s;animation-delay:-25s}
+.mower{animation:mow 18s linear infinite}.pusher{animation:push 20s linear infinite}
+.chug{animation:chug .25s linear infinite}
+.tree{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.rays{animation:spin 50s linear infinite}
+.bob{transform-box:fill-box;transform-origin:50% 100%;animation:bob 3s ease-in-out infinite}.d2{animation-delay:-1s}.d3{animation-delay:-2s}
+.fly{animation:flut 10s ease-in-out infinite}.fly.f2{animation-duration:13s;animation-delay:-5s}
+.wing{transform-box:fill-box;transform-origin:center;animation:wing .28s ease-in-out infinite}
+.leaf{animation:leaf 10s linear infinite}.leaf.l2{animation-delay:-3.3s}.leaf.l3{animation-delay:-6.6s}
+.flake{animation:fall 9s linear infinite}.flake.k2{animation-duration:12s;animation-delay:-4s}.flake.k3{animation-duration:15s;animation-delay:-8s}.flake.k4{animation-duration:10.5s;animation-delay:-2s}
+.bulb{animation:blink 1.6s ease-in-out infinite}.bulb.d2{animation-delay:-.55s}.bulb.d3{animation-delay:-1.1s}
+.smoke{transform-box:fill-box;transform-origin:center;animation:smoke 3.5s ease-out infinite}.smoke.s2{animation-delay:-1.7s}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.rise.r2{animation-delay:.12s}.rise.r3{animation-delay:.24s}.rise.r4{animation-delay:.36s}
+.marq{animation:marq 38s linear infinite}
+.card{transition:transform .25s ease,box-shadow .25s ease}.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 34px rgba(0,0,0,.14)}
+.card:hover .ic{transform:scale(1.1) rotate(-6deg)}.ic{transition:transform .25s ease}
+.btn{transition:transform .2s ease,box-shadow .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.sky{transition:background .8s ease}
+.hero-s{background:linear-gradient(90deg,rgba(19,48,26,.94) 0%,rgba(19,48,26,.78) 48%,rgba(19,48,26,.2) 100%),url(img/beet.jpg) center/cover}
+.hero-w{background:linear-gradient(90deg,rgba(14,38,40,.95) 0%,rgba(16,44,40,.8) 48%,rgba(30,60,60,.35) 100%),url(img/garten.jpg) center/cover}
+.photo-a{background:url(img/maeher.jpg) center/cover}.photo-b{background:url(img/beet.jpg) center/cover}.photo-c{background:url(img/garten.jpg) center/cover}
+@media (prefers-reduced-motion:reduce){.cloud,.mower,.pusher,.chug,.tree,.rays,.bob,.fly,.wing,.leaf,.flake,.bulb,.smoke,.rise,.marq{animation:none}.card,.btn,.ic,.sky,.plus{transition:none}}
+</style>
+<style>[x-cloak]{display:none}</style>
+</head>
+<body>
+<div x-data="site" style="font-family: Inter, system-ui, sans-serif; color: #1b2a1e; background: #f6f3ea; font-size: 17px; line-height: 1.55; overflow-x: clip">
+
+<header class="sky" :style="`position: sticky; top: 0; z-index: 20; background: ${v.navBg}; color: #f6f3ea; padding: 12px max(5vw, 16px); border-bottom: 1px solid rgba(255,255,255,.12)`">
+<nav style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px">
+<a href="#start" style="display: flex; align-items: center; gap: 10px; color: #f6f3ea; text-decoration: none; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">
+<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="19" fill="#a6d46a"></circle><path d="M19 30V15M19 21c-6 0-9-4-9-9 6 0 9 4 9 9zM19 18c5 0 8-3.5 8-8-5 0-8 3.5-8 8z" fill="#1e4a1f" stroke="#1e4a1f" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+D&amp;D Gartenservice
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px; font-weight: 500; font-size: 15px">
+<a href="#leistungen" style="color: #f6f3ea; text-decoration: none; padding: 10px 0">Leistungen</a>
+<a href="#vorher-nachher" style="color: #f6f3ea; text-decoration: none; padding: 10px 0">Vorher/Nachher</a>
+<a href="#rechner" style="color: #f6f3ea; text-decoration: none; padding: 10px 0">Preisrechner</a>
+<a href="#ueber-uns" style="color: #f6f3ea; text-decoration: none; padding: 10px 0">Über uns</a>
+<a href="#kontakt" class="btn" style="color: #1b2a1e; background: #a6d46a; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 700">Anfrage</a>
+</div>
+</nav>
+</header>
+
+<section id="start" :class="`sky ${v.heroClass}`" style="position: relative; overflow: hidden; color: #ffffff; padding: clamp(48px, 7vw, 100px) max(5vw, 16px) clamp(110px, 12vw, 170px)">
+<div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto">
+<div class="rise" role="group" aria-label="Jahreszeit wählen" style="display: inline-flex; gap: 4px; padding: 4px; background: rgba(0,0,0,.28); border-radius: 10px; margin-bottom: 26px">
+<button type="button" @click="v.setSummer($event)" :aria-pressed="v.isSummer" :style="`border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer; background: ${v.summerBg}; color: ${v.summerFg}`">Sommer</button>
+<button type="button" @click="v.setWinter($event)" :aria-pressed="v.isWinter" :style="`border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer; background: ${v.winterBg}; color: ${v.winterFg}`">Winter</button>
+</div>
+<h1 class="rise r2" style="margin: 0 0 14px; display: flex; flex-direction: column; width: fit-content; font-weight: 700; line-height: 0.95"><span style="font-size: clamp(72px, 10vw, 136px)">D&amp;D</span><span style="font-size: clamp(34px, 4.6vw, 62px); padding: 8px 0 14px; border-bottom: 2px solid rgba(255,255,255,.85)">Gartenservice</span></h1>
+<p class="rise r2" style="margin: 0 0 22px; font-family: 'Libre Baskerville', Georgia, serif; font-style: italic; font-size: clamp(20px, 2.2vw, 28px); color: #ffffff">Ihr Garten. Unsere Leidenschaft.</p>
+<p class="rise r3" style="margin: 0 0 28px; max-width: 32em; font-size: clamp(17px, 1.5vw, 19px); color: #e8efe6"><span x-text="v.subline"></span></p>
+<div class="rise r4" style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#kontakt" class="btn" style="background: #a6d46a; color: #1b2a1e; text-decoration: none; font-weight: 700; padding: 14px 26px; border-radius: 10px">Kostenlos anfragen</a>
+<a href="#rechner" class="btn" style="color: #f6f3ea; text-decoration: none; font-weight: 700; padding: 12px 24px; border-radius: 10px; border: 2px solid rgba(246,243,234,.55)">Preis ausrechnen</a>
+</div>
+</div>
+
+
+
+<template x-if="v.isWinter"><div style="display: contents">
+
+<svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1">
+<g fill="#ffffff" opacity="0.85">
+<g class="flake"><circle cx="60" cy="0" r="4"></circle><circle cx="380" cy="-120" r="3"></circle><circle cx="700" cy="-40" r="5"></circle><circle cx="1010" cy="-200" r="3"></circle><circle cx="1330" cy="-80" r="4"></circle><circle cx="230" cy="-300" r="3"></circle><circle cx="880" cy="-330" r="4"></circle></g>
+<g class="flake k2"><circle cx="160" cy="-60" r="3"></circle><circle cx="520" cy="-10" r="4"></circle><circle cx="820" cy="-160" r="3"></circle><circle cx="1180" cy="-30" r="5"></circle><circle cx="1420" cy="-260" r="3"></circle><circle cx="620" cy="-360" r="3"></circle></g>
+<g class="flake k3"><circle cx="300" cy="-20" r="5"></circle><circle cx="610" cy="-220" r="3"></circle><circle cx="940" cy="-90" r="4"></circle><circle cx="1260" cy="-300" r="3"></circle><circle cx="20" cy="-260" r="3"></circle><circle cx="1100" cy="-400" r="4"></circle></g>
+<g class="flake k4"><circle cx="110" cy="-180" r="3"></circle><circle cx="450" cy="-260" r="4"></circle><circle cx="760" cy="-100" r="3"></circle><circle cx="1080" cy="-140" r="3"></circle><circle cx="1390" cy="-20" r="4"></circle><circle cx="340" cy="-420" r="3"></circle></g>
+</g>
+</svg>
+</div></template>
+<svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(50px, 7vw, 110px); display: block; z-index: 3"><path d="M0 70 Q360 10 760 50 T1440 30 V120 H0Z" fill="#a6d46a" opacity="0.9"></path><path d="M0 88 Q380 30 780 68 T1440 50 V120 H0Z" fill="#ffffff"></path></svg>
+</section>
+
+<div style="background: #ffffff; color: #1e4a1f; overflow: hidden; padding: 10px 0 20px; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 18px" aria-label="Unsere Leistungen im Überblick">
+<div class="marq" style="display: flex; width: max-content; gap: 0">
+<template x-for="(t, $index) in v.ticker"><div style="display: contents">
+<span style="display: flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap"><span x-text="t"></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2f7a2c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg></span>
+</div></template>
+</div>
+</div>
+
+<section id="leistungen" class="sky" :style="`background: ${v.svcBg}; color: ${v.svcInk}; padding: clamp(56px, 7vw, 100px) max(5vw, 16px)`">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px; margin-bottom: 36px">
+<div style="min-width: 0">
+<h2 style="margin: 0 0 10px; font-weight: 700; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.06"><span x-text="v.svcTitle"></span></h2>
+<p :style="`margin: 0; max-width: 34em; color: ${v.svcMuted}`"><span x-text="v.svcIntro"></span></p>
+</div>
+<div role="group" aria-label="Leistungen nach Jahreszeit" :style="`display: inline-flex; gap: 4px; padding: 4px; background: ${v.tabTrack}; border-radius: 10px`">
+<button type="button" @click="v.setSummer($event)" :aria-pressed="v.isSummer" :style="`border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer; background: ${v.summerBg}; color: ${v.summerTabFg}`">Frühling und Sommer</button>
+<button type="button" @click="v.setWinter($event)" :aria-pressed="v.isWinter" :style="`border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer; background: ${v.winterBg}; color: ${v.winterTabFg}`">Herbst und Winter</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+<template x-for="(s, $index) in v.services"><div style="display: contents">
+<article class="card" :style="`background: ${v.cardBg}; border: 1px solid ${v.cardLine}; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 10px`">
+<div class="ic" :style="`width: 58px; height: 58px; border-radius: 18px; background: ${s.chip}; display: flex; align-items: center; justify-content: center`">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b2a1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="s.icon"></path></svg>
+</div>
+<h3 style="margin: 6px 0 0; font-weight: 500; font-size: 20px; line-height: 1.25"><span x-text="s.title"></span></h3>
+<p :style="`margin: 0; color: ${v.svcMuted}; font-size: 16px`"><span x-text="s.text"></span></p>
+</article>
+</div></template>
+</div>
+<template x-if="v.isSummer"><div style="display: contents">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 28px">
+<div class="photo-a" style="aspect-ratio: 4 / 3; border-radius: 14px"></div>
+<div class="photo-b" style="aspect-ratio: 4 / 3; border-radius: 14px"></div>
+<div class="photo-c" style="aspect-ratio: 4 / 3; border-radius: 14px"></div>
+</div>
+</div></template>
+</div>
+</section>
+
+<section id="vorher-nachher" style="background: #1e4a1f; color: #f6f3ea; padding: clamp(56px, 7vw, 100px) max(5vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-weight: 700; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.06">Aus Wildwuchs wird ein Garten</h2>
+<p style="margin: 0 0 18px; color: #dfe8dc">Zieh den Regler nach links und rechts. So sieht es aus, bevor wir kommen, und so, wenn wir fertig sind.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 10px">
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: #a6d46a; flex: none"></span>Rasen auf gleiche Höhe, Kanten gestochen</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: #a6d46a; flex: none"></span>Hecke in Form geschnitten</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: #a6d46a; flex: none"></span>Laub, Unkraut und Gerümpel weg</li>
+</ul>
+<p style="margin: 18px 0 0; font-size: 14px; color: #b9cdb8">Zeichnung zur Veranschaulichung. Echte Fotos eurer Gärten können hier rein.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0">
+<div style="position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #bfe0f0; box-shadow: 0 20px 40px rgba(0,0,0,.25)">
+<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vorher: verwilderter Garten mit hohem Gras, Unkraut und Laub" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<rect width="800" height="450" fill="#a9d2e6"></rect>
+<g fill="#c99a5b"><rect x="0" y="190" width="800" height="12"></rect><rect x="0" y="240" width="800" height="10"></rect></g>
+<g fill="#d9ad6c"><rect x="20" y="160" width="26" height="130" rx="4"></rect><rect x="120" y="170" width="26" height="120" rx="4"></rect><rect x="220" y="158" width="26" height="132" rx="4"></rect><rect x="320" y="176" width="26" height="114" rx="4" transform="rotate(6 333 290)"></rect><rect x="420" y="160" width="26" height="130" rx="4"></rect><rect x="520" y="168" width="26" height="122" rx="4"></rect><rect x="620" y="160" width="26" height="130" rx="4" transform="rotate(-5 633 290)"></rect><rect x="720" y="166" width="26" height="124" rx="4"></rect></g>
+<g fill="#3f7a35"><circle cx="560" cy="200" r="70"></circle><circle cx="650" cy="170" r="84"></circle><circle cx="740" cy="210" r="76"></circle><circle cx="610" cy="120" r="46"></circle><circle cx="700" cy="100" r="40"></circle><circle cx="790" cy="140" r="50"></circle></g>
+<g fill="#2f6430"><circle cx="530" cy="150" r="22"></circle><circle cx="676" cy="84" r="20"></circle><circle cx="770" cy="110" r="18"></circle></g>
+<path d="M0 290 H800 V450 H0Z" fill="#6f9a3a"></path>
+<path d="M0 300 l12 -60 l8 58 l10 -74 l10 76 l12 -50 l8 52 l14 -66 l8 64 l12 -48 l10 50 l12 -70 l8 70 l14 -56 l8 58 l12 -64 l10 62 l12 -46 l8 48 l14 -72 l8 70 l12 -50 l10 52 l12 -64 l8 62 l14 -58 l8 60 l12 -68 l10 66 l12 -48 l8 50 l14 -60 l8 58 l12 -70 l10 70 l12 -52 l8 54 l14 -62 l8 60 l12 -48 l10 50 l12 -66 l8 64 l14 -54 l8 56 l12 -60 l10 60 l12 -72 l8 70 l14 -50 l8 52 l12 -58 l10 56 l12 -64 l8 66 l14 -50 l8 52 V450 H0Z" fill="#5d8a2e"></path>
+<g fill="#b5762c"><ellipse cx="90" cy="360" rx="12" ry="6" transform="rotate(20 90 360)"></ellipse><ellipse cx="180" cy="400" rx="12" ry="6" transform="rotate(-30 180 400)"></ellipse><ellipse cx="330" cy="370" rx="12" ry="6" transform="rotate(50 330 370)"></ellipse><ellipse cx="460" cy="420" rx="12" ry="6"></ellipse><ellipse cx="600" cy="380" rx="12" ry="6" transform="rotate(-15 600 380)"></ellipse><ellipse cx="720" cy="410" rx="12" ry="6" transform="rotate(35 720 410)"></ellipse><ellipse cx="260" cy="430" rx="12" ry="6" transform="rotate(10 260 430)"></ellipse></g>
+<g fill="#e2733a"><ellipse cx="140" cy="340" rx="11" ry="5" transform="rotate(-40 140 340)"></ellipse><ellipse cx="400" cy="395" rx="11" ry="5" transform="rotate(25 400 395)"></ellipse><ellipse cx="660" cy="430" rx="11" ry="5" transform="rotate(-10 660 430)"></ellipse></g>
+<g fill="#f2d33a"><circle cx="70" cy="250" r="9"></circle><circle cx="230" cy="236" r="9"></circle><circle cx="380" cy="256" r="9"></circle><circle cx="500" cy="240" r="9"></circle></g>
+<path d="M300 400 l40 -24 l26 30 l-36 22Z" fill="#8a8f94"></path><ellipse cx="330" cy="420" rx="22" ry="8" fill="#6a7076"></ellipse>
+</svg>
+<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nachher: gepflegter Garten mit gestreiftem Rasen, geschnittener Hecke und Blumenbeet" :style="`position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: inset(0 0 0 ${v.split}%)`">
+<rect width="800" height="450" fill="#a9d2e6"></rect>
+<g fill="#c99a5b"><rect x="0" y="190" width="800" height="12"></rect><rect x="0" y="240" width="800" height="10"></rect></g>
+<g fill="#d9ad6c"><rect x="20" y="160" width="26" height="130" rx="4"></rect><rect x="120" y="160" width="26" height="130" rx="4"></rect><rect x="220" y="160" width="26" height="130" rx="4"></rect><rect x="320" y="160" width="26" height="130" rx="4"></rect><rect x="420" y="160" width="26" height="130" rx="4"></rect><rect x="520" y="160" width="26" height="130" rx="4"></rect><rect x="620" y="160" width="26" height="130" rx="4"></rect><rect x="720" y="160" width="26" height="130" rx="4"></rect></g>
+<rect x="500" y="130" width="300" height="164" rx="18" fill="#3a7d3c"></rect>
+<rect x="500" y="130" width="300" height="26" rx="13" fill="#4a9447"></rect>
+<path d="M0 290 H800 V450 H0Z" fill="#7cc04a"></path>
+<g fill="#93d260"><path d="M0 290 H90 L60 450 H0Z"></path><path d="M180 290 H270 L250 450 H160Z"></path><path d="M360 290 H450 L440 450 H350Z"></path><path d="M540 290 H630 L630 450 H540Z"></path><path d="M720 290 H800 V450 H730Z"></path></g>
+<path d="M0 290 H800 V302 H0Z" fill="#6b4226"></path>
+<g><circle cx="40" cy="282" r="10" fill="#d94f70"></circle><circle cx="80" cy="276" r="10" fill="#f2b705"></circle><circle cx="120" cy="282" r="10" fill="#ffffff"></circle><circle cx="160" cy="276" r="10" fill="#d94f70"></circle><circle cx="200" cy="282" r="10" fill="#f2b705"></circle><circle cx="240" cy="276" r="10" fill="#ffffff"></circle><circle cx="280" cy="282" r="10" fill="#d94f70"></circle><circle cx="320" cy="276" r="10" fill="#f2b705"></circle><circle cx="360" cy="282" r="10" fill="#ffffff"></circle><circle cx="400" cy="276" r="10" fill="#d94f70"></circle><circle cx="440" cy="282" r="10" fill="#f2b705"></circle></g>
+<g fill="#c9c2b0"><ellipse cx="300" cy="340" rx="34" ry="12"></ellipse><ellipse cx="350" cy="378" rx="34" ry="12"></ellipse><ellipse cx="400" cy="420" rx="34" ry="12"></ellipse></g>
+</svg>
+<div aria-hidden="true" :style="`position: absolute; top: 0; bottom: 0; left: ${v.split}%; width: 4px; margin-left: -2px; background: #ffffff; pointer-events: none`">
+<div style="position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #a6d46a; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.3)">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1b2a1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg>
+</div>
+</div>
+<span style="position: absolute; top: 14px; left: 14px; background: rgba(27,42,30,.8); color: #ffffff; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 10px; pointer-events: none">Vorher</span>
+<span style="position: absolute; top: 14px; right: 14px; background: #a6d46a; color: #1b2a1e; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 10px; pointer-events: none">Nachher</span>
+<input id="vn-regler" type="range" min="0" max="100" :value="v.split" @input="v.setSplit($event)" aria-label="Vorher und Nachher vergleichen" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize" />
+</div>
+</div>
+</div>
+</section>
+
+<section id="rechner" style="padding: clamp(56px, 7vw, 100px) max(5vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 style="margin: 0 0 10px; font-weight: 700; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.06">Was kostet das ungefähr?</h2>
+<p style="margin: 0 0 24px; max-width: 38em; color: #45574a">Unsere Preise auf einen Blick. Mit dem Rechner darunter sehen Sie, was es für Ihren Garten ungefähr kostet.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 14px">
+<div style="background: #ffffff; border: 1px solid #dcd6c3; border-radius: 14px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-weight: 600">Rasenmähen</span><span style="white-space: nowrap; color: #45574a">ab <strong style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 24px; color: #1e4a1f">25 €</strong></span></div>
+<div style="background: #ffffff; border: 1px solid #dcd6c3; border-radius: 14px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-weight: 600">Gartenpflege</span><span style="white-space: nowrap; color: #45574a">ab <strong style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 24px; color: #1e4a1f">30 €</strong></span></div>
+<div style="background: #ffffff; border: 1px solid #dcd6c3; border-radius: 14px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-weight: 600">Hecken schneiden</span><span style="white-space: nowrap; color: #45574a">ab <strong style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 24px; color: #1e4a1f">40 €</strong></span></div>
+<div style="background: #ffffff; border: 1px solid #dcd6c3; border-radius: 14px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-weight: 600">Laub entfernen</span><span style="white-space: nowrap; color: #45574a">ab <strong style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 24px; color: #1e4a1f">10 €</strong></span></div>
+</div>
+<p style="margin: 0 0 36px; font-family: 'Libre Baskerville', Georgia, serif; font-style: italic; font-weight: 700; font-size: 20px; color: #1e4a1f">Weitere Preise verhandelbar.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 3 1 460px; min-width: 0; background: #ffffff; border: 1px solid #dcd6c3; border-radius: 16px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 26px">
+<div>
+<p id="calc-label" style="margin: 0 0 10px; font-weight: 700">Leistung</p>
+<div role="group" aria-labelledby="calc-label" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<template x-for="(o, $index) in v.calcOptions"><div style="display: contents">
+<button type="button" @click="o.pick($event)" :aria-pressed="o.on" :style="`border: 2px solid ${o.line}; background: ${o.bg}; color: #1b2a1e; border-radius: 16px; padding: 12px 14px; min-height: 52px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: left`"><span x-text="o.label"></span></button>
+</div></template>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px">
+<label for="calc-menge" style="font-weight: 700"><span x-text="v.qtyLabel"></span></label>
+<span style="font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 22px; white-space: nowrap"><span x-text="v.qty"></span> <span x-text="v.unit"></span></span>
+</div>
+<input id="calc-menge" type="range" :min="v.cMin" :max="v.cMax" :step="v.cStep" :value="v.qty" @input="v.setQty($event)" style="width: 100%; height: 44px; margin: 0" />
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #5d6b60"><span><span x-text="v.cMin"></span> <span x-text="v.unit"></span></span><span><span x-text="v.cMax"></span> <span x-text="v.unit"></span></span></div>
+</div>
+<label for="calc-regel" style="display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-weight: 600">
+<input id="calc-regel" type="checkbox" :checked="v.regular" @change="v.toggleReg($event)" style="width: 22px; height: 22px; accent-color: #1e4a1f; margin: 0" />
+Regelmäßig buchen, 10 Prozent günstiger
+</label>
+</div>
+<div style="flex: 2 1 320px; min-width: 0; background: #1e4a1f; color: #f6f3ea; border-radius: 16px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<div>
+<p style="margin: 0 0 6px; color: #b9cdb8; font-weight: 600"><span x-text="v.calcName"></span>, <span x-text="v.qty"></span> <span x-text="v.unit"></span></p>
+<p style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: clamp(52px, 7vw, 84px); line-height: 1; white-space: nowrap; color: #a6d46a">ca. <span x-text="v.price"></span> €</p>
+<p style="margin: 10px 0 0; color: #dfe8dc"><span x-text="v.freqLabel"></span></p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="#kontakt" class="btn" style="background: #a6d46a; color: #1b2a1e; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 10px; text-align: center">Diesen Preis anfragen</a>
+<p style="margin: 0; font-size: 14px; color: #b9cdb8">Beispielpreise zum Anpassen. Jeder Garten ist anders.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #ebe5d2; padding: clamp(56px, 7vw, 100px) max(5vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 style="margin: 0 0 34px; font-weight: 700; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.06">So läuft's ab</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
+<li style="display: flex; gap: 16px"><span style="flex: none; width: 54px; height: 54px; border-radius: 50%; background: #1e4a1f; color: #a6d46a; display: flex; align-items: center; justify-content: center; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 22px">1</span><div><h3 style="margin: 6px 0 6px; font-weight: 500; font-size: 19px">Anfrage schicken</h3><p style="margin: 0; color: #45574a; font-size: 16px">Formular ausfüllen oder anrufen und kurz sagen, was zu tun ist.</p></div></li>
+<li style="display: flex; gap: 16px"><span style="flex: none; width: 54px; height: 54px; border-radius: 50%; background: #1e4a1f; color: #a6d46a; display: flex; align-items: center; justify-content: center; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 22px">2</span><div><h3 style="margin: 6px 0 6px; font-weight: 500; font-size: 19px">Wir schauen vorbei</h3><p style="margin: 0; color: #45574a; font-size: 16px">Wir sehen uns alles an und nennen einen festen Preis.</p></div></li>
+<li style="display: flex; gap: 16px"><span style="flex: none; width: 54px; height: 54px; border-radius: 50%; background: #1e4a1f; color: #a6d46a; display: flex; align-items: center; justify-content: center; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 22px">3</span><div><h3 style="margin: 6px 0 6px; font-weight: 500; font-size: 19px">Fertig und sauber</h3><p style="margin: 0; color: #45574a; font-size: 16px">Wir erledigen alles zum Termin und nehmen den Abfall mit.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section id="ueber-uns" style="padding: clamp(56px, 7vw, 100px) max(5vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 36px 64px; align-items: center">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; justify-content: center; align-items: flex-end">
+<figure class="bob" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg width="170" height="200" viewBox="0 0 170 200" role="img" aria-label="Zeichnung: David mit grüner Kappe und Rechen">
+<circle cx="85" cy="110" r="84" fill="#f2b705"></circle>
+<path d="M140 30 L140 196" stroke="#6b4226" stroke-width="6" stroke-linecap="round"></path>
+<path d="M124 30 h32 M128 30 v12 M136 30 v12 M144 30 v12 M152 30 v12" stroke="#1b2a1e" stroke-width="5" stroke-linecap="round"></path>
+<path d="M30 200 Q30 130 85 128 Q140 130 140 200Z" fill="#1e4a1f"></path>
+<path d="M70 132 L85 150 L100 132" fill="none" stroke="#86c552" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="74" y="104" width="22" height="26" rx="8" fill="#c98f63"></rect>
+<circle cx="85" cy="84" r="32" fill="#d9a074"></circle>
+<path d="M53 80 Q55 46 85 46 Q115 46 117 80Z" fill="#2f8a3e"></path>
+<path d="M110 76 Q134 76 138 84 Q120 86 106 82Z" fill="#2f8a3e"></path>
+<circle cx="74" cy="90" r="3.5" fill="#1b2a1e"></circle><circle cx="96" cy="90" r="3.5" fill="#1b2a1e"></circle>
+<path d="M76 102 Q85 109 94 102" fill="none" stroke="#1b2a1e" stroke-width="3" stroke-linecap="round"></path>
+<path d="M120 150 Q134 140 140 128" stroke="#d9a074" stroke-width="12" stroke-linecap="round" fill="none"></path>
+</svg>
+<figcaption style="font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700">David</figcaption>
+</figure>
+<figure class="bob d2" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg width="170" height="200" viewBox="0 0 170 200" role="img" aria-label="Zeichnung: David mit gelber Mütze und Schneeschaufel">
+<circle cx="85" cy="110" r="84" fill="#86c552"></circle>
+<path d="M30 40 L30 176" stroke="#6b4226" stroke-width="6" stroke-linecap="round"></path>
+<path d="M14 172 h32 l-4 22 h-24Z" fill="#62b6e6"></path>
+<path d="M30 200 Q30 130 85 128 Q140 130 140 200Z" fill="#d63a2a"></path>
+<path d="M60 132 Q85 146 110 132" fill="none" stroke="#f6f3ea" stroke-width="5" stroke-linecap="round"></path>
+<rect x="74" y="104" width="22" height="26" rx="8" fill="#a8734f"></rect>
+<circle cx="85" cy="84" r="32" fill="#b98258"></circle>
+<path d="M53 82 Q53 44 85 44 Q117 44 117 82Z" fill="#f2b705"></path>
+<rect x="51" y="74" width="68" height="12" rx="6" fill="#e0a600"></rect>
+<circle cx="85" cy="40" r="9" fill="#f6f3ea"></circle>
+<circle cx="74" cy="94" r="3.5" fill="#1b2a1e"></circle><circle cx="96" cy="94" r="3.5" fill="#1b2a1e"></circle>
+<path d="M76 104 Q85 111 94 104" fill="none" stroke="#1b2a1e" stroke-width="3" stroke-linecap="round"></path>
+<path d="M50 150 Q36 140 30 126" stroke="#b98258" stroke-width="12" stroke-linecap="round" fill="none"></path>
+</svg>
+<figcaption style="font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700">David</figcaption>
+</figure>
+</div>
+<div style="flex: 2 1 460px; min-width: 0">
+<h2 style="margin: 0 0 16px; font-weight: 700; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.06">Zwei Freunde, ein Name</h2>
+<p style="margin: 0 0 14px; color: #45574a; max-width: 36em">Wir sind David und David, beide 15 und Schüler aus Hannover. Gleicher Name, gleiche Idee: Gärten in Ordnung bringen, im Sommer mit Mäher und Rechen, im Winter mit Schaufel und Streugut.</p>
+<p style="margin: 0 0 22px; color: #45574a; max-width: 36em">Wir arbeiten nach der Schule, am Wochenende und in den Ferien. Uns ist wichtig, dass wir pünktlich kommen, sauber arbeiten und alles so hinterlassen, wie Sie es sich wünschen.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="background: #a6d46a; color: #1b2a1e; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 10px">Schüler-Gartenhilfe</span>
+<span style="background: #e4efdc; color: #1e4a1f; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 10px">Pünktlich</span>
+<span style="background: #e4efdc; color: #1e4a1f; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 10px">Ordentlich</span>
+<span style="background: #e4efdc; color: #1e4a1f; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 10px">Faire Preise</span>
+<span style="background: #e4efdc; color: #1e4a1f; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 10px">Das ganze Jahr</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #ebe5d2; padding: clamp(56px, 7vw, 100px) max(5vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px 64px">
+<h2 style="flex: 1 1 280px; min-width: 0; margin: 0; font-weight: 700; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.06">Häufige Fragen</h2>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<template x-for="(f, $index) in v.faq"><div style="display: contents">
+<details style="background: #ffffff; border: 1px solid #dcd6c3; border-radius: 18px; padding: 0 22px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; font-weight: 700"><span x-text="f.q"></span><span class="plus" aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #a6d46a; display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1">+</span></summary>
+<p style="margin: 0 0 20px; color: #45574a"><span x-text="f.a"></span></p>
+</details>
+</div></template>
+</div>
+</div>
+</section>
+
+<section id="kontakt" style="background: #1e4a1f; color: #f6f3ea; padding: clamp(56px, 7vw, 100px) max(5vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0 0 12px; font-weight: 700; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.06">Anfrage stellen</h2>
+<p style="margin: 0 0 18px; font-family: Kalam, cursive; font-weight: 700; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; color: #ffffff; transform: rotate(-3deg); transform-origin: left">Zuverlässig, ordentlich und preiswert.</p>
+<p style="margin: 0 0 26px; color: #dfe8dc">Schreiben Sie uns, was zu tun ist. Wir melden uns innerhalb von zwei Tagen.</p>
+<dl style="margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 20px">
+<dt style="font-weight: 700; color: #a6d46a">WhatsApp</dt><dd style="margin: 0"><a href="https://wa.me/4915781934604" style="color: #ffffff; font-weight: 600">01578 1934604</a></dd>
+<dt style="font-weight: 700; color: #a6d46a">E-Mail</dt><dd style="margin: 0; overflow-wrap: anywhere"><a href="mailto:david.leo.okon@gmail.com" style="color: #ffffff; font-weight: 600">david.leo.okon@gmail.com</a></dd>
+<dt style="font-weight: 700; color: #a6d46a">Gebiet</dt><dd style="margin: 0">Hannover und Umgebung</dd>
+<dt style="font-weight: 700; color: #a6d46a">Zeiten</dt><dd style="margin: 0">Nachmittags nach der Schule, am Wochenende und in den Ferien</dd>
+</dl>
+</div>
+<form style="flex: 2 1 480px; min-width: 0; background: #f6f3ea; color: #1b2a1e; border-radius: 16px; padding: clamp(20px, 3vw, 32px); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-name" style="font-weight: 700; font-size: 15px">Name</label><input id="f-name" type="text" autocomplete="name" :value="v.fName" @input="v.setName($event)" style="padding: 12px 14px; border: 1px solid #b9b29c; border-radius: 12px; background: #ffffff; min-height: 48px" /></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-tel" style="font-weight: 700; font-size: 15px">Telefon oder E-Mail</label><input id="f-tel" type="text" autocomplete="email" :value="v.fTel" @input="v.setTel($event)" style="padding: 12px 14px; border: 1px solid #b9b29c; border-radius: 12px; background: #ffffff; min-height: 48px" /></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-art" style="font-weight: 700; font-size: 15px">Was soll gemacht werden?</label><select id="f-art" :value="v.fArt" @change="v.setArt($event)" style="padding: 12px 14px; border: 1px solid #b9b29c; border-radius: 12px; background: #ffffff; min-height: 48px"><option>Rasen mähen</option><option>Hecke schneiden</option><option>Laub und Herbstputz</option><option>Unkraut und Beete</option><option>Regelmäßige Pflege</option><option>Schnee räumen und streuen</option><option>Winterdienst für die Saison</option><option>Lichterkette anbringen</option><option>Etwas anderes</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-ort" style="font-weight: 700; font-size: 15px">Stadtteil</label><input id="f-ort" type="text" :value="v.fOrt" @input="v.setOrt($event)" style="padding: 12px 14px; border: 1px solid #b9b29c; border-radius: 12px; background: #ffffff; min-height: 48px" /></div>
+<div style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1"><label for="f-msg" style="font-weight: 700; font-size: 15px">Nachricht</label><textarea id="f-msg" rows="4" :value="v.fMsg" @input="v.setMsg($event)" style="padding: 12px 14px; border: 1px solid #b9b29c; border-radius: 12px; background: #ffffff; resize: vertical"></textarea></div>
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<a :href="v.mailHref" class="btn" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; border-radius: 10px; padding: 14px 26px; min-height: 50px; font-weight: 700; background: #1e4a1f; color: #ffffff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"></path></svg>Per E-Mail senden</a>
+<a :href="v.waHref" target="_blank" rel="noopener" class="btn" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; border-radius: 10px; padding: 14px 26px; min-height: 50px; font-weight: 700; background: #a6d46a; color: #1b2a1e"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"></path></svg>Per WhatsApp senden</a>
+<p style="margin: 0; width: 100%; font-size: 14px; color: #45574a">Es öffnet sich Ihr E-Mail-Programm oder WhatsApp mit der fertigen Nachricht. Sie müssen nur noch auf Senden tippen.</p>
+</div>
+</form>
+</div>
+</section>
+
+<footer style="background: #13301a; color: #c9d6c6; padding: 30px max(5vw, 16px); font-size: 15px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px">
+<span style="font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; color: #f6f3ea; font-size: 17px">D&amp;D Gartenservice</span>
+<span>David und David, Schüler-Gartenhilfe in Hannover</span>
+<span><a href="#start" style="color: #c9d6c6">Impressum</a> · <a href="#start" style="color: #c9d6c6">Datenschutz</a></span>
+</div>
+</footer>
+
+</div>
+<script>
+class DCLogic { constructor(props){ this.props = props || {}; } }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fName: '', fTel: '', fArt: 'Rasen mähen', fOrt: '', fMsg: '', season: 'winter', split: 50, calc: 'schnee', qty: 20, regular: false };
+  }
+  msgText() {
+    const st = this.state;
+    return 'Hallo D&D Gartenservice,\n\nich interessiere mich für: ' + st.fArt + '\n' + (st.fOrt ? 'Stadtteil: ' + st.fOrt + '\n' : '') + (st.fMsg ? '\n' + st.fMsg + '\n' : '') + '\n' + (st.fName ? 'Name: ' + st.fName + '\n' : '') + (st.fTel ? 'Kontakt: ' + st.fTel + '\n' : '');
+  }
+  renderVals() {
+    const w = this.state.season === 'winter';
+    const calcs = {
+      rasen: { label: 'Rasen mähen', unit: 'm²', q: 'Rasenfläche', min: 50, max: 1500, step: 50, def: 300, rate: 0.1, base: 15, floor: 25 },
+      hecke: { label: 'Hecke schneiden', unit: 'm', q: 'Länge der Hecke', min: 5, max: 80, step: 1, def: 20, rate: 4, base: 0, floor: 40 },
+      laub: { label: 'Laub rechen', unit: 'm²', q: 'Fläche', min: 50, max: 1500, step: 50, def: 300, rate: 0.08, base: 10, floor: 10 },
+      schnee: { label: 'Schnee räumen', unit: 'm', q: 'Länge von Gehweg und Einfahrt', min: 5, max: 60, step: 1, def: 20, rate: 0.9, base: 0, floor: 15 }
+    };
+    const c = calcs[this.state.calc];
+    const raw = Math.max(c.floor, c.base + c.rate * this.state.qty);
+    const price = Math.round((this.state.regular ? raw * 0.9 : raw) / 5) * 5;
+    const summer = [
+      { title: 'Rasen mähen', text: 'Regelmäßig oder einmalig, mit sauberen Kanten und ohne liegengebliebenes Schnittgut.', chip: '#d7ecc4', icon: 'M3 20h18M5 20v-4M9 20v-6M13 20v-5M17 20v-7M7 9l3-5 3 5' },
+      { title: 'Hecken schneiden', text: 'Formschnitt für Hecken und Sträucher, gerade Kanten, Schnittgut kommt weg.', chip: '#e3f0cf', icon: 'M6 4l6 8M6 12l6-8M4 20h16M6 16h12v4H6z' },
+      { title: 'Unkraut und Beete', text: 'Beete jäten, Kanten stechen, Fugen und Pflaster vom Unkraut befreien.', chip: '#e3f0cf', icon: 'M12 21v-9M12 12c-4 0-6-3-6-7 4 0 6 3 6 7zM12 14c3 0 5-2 5-5-3 0-5 2-5 5z' },
+      { title: 'Pflanzen und Gießen', text: 'Blumen und Stauden einsetzen, Gießen im Urlaub übernehmen.', chip: '#e3f0cf', icon: 'M7 10h10l-1 10H8zM12 10V4M9 6l3-2 3 2' },
+      { title: 'Frühjahrsputz', text: 'Beete aufräumen, Rasen vertikutieren, Terrasse und Wege fegen.', chip: '#d7ecc4', icon: 'M4 20l8-16 8 16M8 13h8' },
+      { title: 'Regelmäßige Pflege', text: 'Feste Termine über die Saison, damit Ihr Garten immer gepflegt aussieht.', chip: '#e3f0cf', icon: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4' }
+    ];
+    const winter = [
+      { title: 'Schnee räumen', text: 'Wir schaufeln Gehweg, Einfahrt und Zugang zum Haus frei, wenn es geschneit hat.', chip: '#e3f0cf', icon: 'M5 20l10-10M13 6l5 5-3 3-5-5zM3 20h6' },
+      { title: 'Streuen bei Glätte', text: 'Splitt oder Sand auf Wegen und Treppen, damit niemand ausrutscht.', chip: '#e3f0cf', icon: 'M6 4h12l-2 6H8zM8 14v.01M12 16v.01M16 14v.01M10 19v.01M14 19v.01' },
+      { title: 'Winter-Abo', text: 'Feste Absprache für die Saison: Bei Schnee kommen wir nach der Schule oder am Wochenende, ohne dass Sie anrufen müssen.', chip: '#ffffff', icon: 'M12 2v20M4 6l16 12M20 6L4 18' },
+      { title: 'Laub und Herbstputz', text: 'Laub rechen und abtransportieren, Dachrinne vom Boden aus freiräumen.', chip: '#e3f0cf', icon: 'M5 19c9 0 14-5 14-14C10 5 5 10 5 19zM5 19l8-8' },
+      { title: 'Lichterketten anbringen', text: 'An Haus, Hecke oder Baum aufhängen und nach den Feiertagen wieder abnehmen.', chip: '#e3f0cf', icon: 'M3 6q9 8 18 0M7 9v3M12 10v3M17 9v3' },
+      { title: 'Garten winterfest machen', text: 'Kübelpflanzen einpacken, Rosen anhäufeln, Beete mit Laub abdecken.', chip: '#d7ecc4', icon: 'M12 21v-8M8 13h8l-1-6H9zM6 21h12' }
+    ];
+    const tick = ['Rasen mähen', 'Hecken schneiden', 'Schnee räumen', 'Laub rechen', 'Streuen bei Glätte', 'Unkraut jäten', 'Lichterketten', 'Beete pflegen'];
+    return {
+      isWinter: w,
+      isSummer: !w,
+      setSummer: () => this.setState({ season: 'summer' }),
+      setWinter: () => this.setState({ season: 'winter' }),
+      navBg: '#1e4a1f',
+      heroClass: w ? 'hero-w' : 'hero-s',
+      subline: w ? 'Zwei Schüler aus Hannover, beide 15. Wir räumen Schnee, streuen bei Glätte und machen Ihren Garten winterfest.' : 'Zwei Schüler aus Hannover, beide 15. Wir mähen, rechen und jäten, nach der Schule, am Wochenende und in den Ferien.',
+      summerBg: w ? 'transparent' : '#a6d46a',
+      summerFg: w ? '#f6f3ea' : '#1b2a1e',
+      winterBg: w ? '#a6d46a' : 'transparent',
+      winterFg: w ? '#1b2a1e' : '#f6f3ea',
+      summerTabFg: w ? '#ffffff' : '#1b2a1e',
+      winterTabFg: w ? '#1b2a1e' : '#1b2a1e',
+      tabTrack: w ? 'rgba(255,255,255,.12)' : '#e6e0cc',
+      svcBg: w ? '#1e4a1f' : '#f6f3ea',
+      svcInk: w ? '#ffffff' : '#1b2a1e',
+      svcMuted: w ? '#d3e3cc' : '#45574a',
+      cardBg: w ? '#2a5a2b' : '#ffffff',
+      cardLine: w ? '#3f7140' : '#dcd6c3',
+      svcTitle: w ? 'Auch im Winter für Sie da' : 'Was wir für Ihren Garten tun',
+      svcIntro: w ? 'Wenn es schneit, kommen wir mit Schaufel und Streugut. Vorher machen wir den Garten winterfest.' : 'Einmal richtig aufräumen oder die ganze Saison über regelmäßig pflegen.',
+      services: w ? winter : summer,
+      ticker: tick.concat(tick),
+      split: this.state.split,
+      setSplit: (e) => this.setState({ split: Number(e.target.value) }),
+      calcOptions: Object.keys(calcs).map((k) => ({
+        label: calcs[k].label,
+        on: this.state.calc === k,
+        bg: this.state.calc === k ? '#a6d46a' : '#ffffff',
+        line: this.state.calc === k ? '#a6d46a' : '#dcd6c3',
+        pick: () => this.setState({ calc: k, qty: calcs[k].def })
+      })),
+      calcName: c.label,
+      qtyLabel: c.q,
+      unit: c.unit,
+      cMin: c.min,
+      cMax: c.max,
+      cStep: c.step,
+      qty: this.state.qty,
+      setQty: (e) => this.setState({ qty: Number(e.target.value) }),
+      regular: this.state.regular,
+      toggleReg: () => this.setState({ regular: !this.state.regular }),
+      freqLabel: this.state.regular ? 'pro Einsatz, mit Rabatt für regelmäßige Termine' : 'für einen einmaligen Einsatz',
+      price: price,
+      faq: [
+        { q: 'Bringt ihr das Werkzeug mit?', a: 'Ja. Rasenmäher, Heckenschere, Rechen, Schaufeln und Streugut bringen wir mit.' },
+        { q: 'Was passiert mit dem Grünschnitt?', a: 'Wir nehmen Grünschnitt und Laub mit und entsorgen alles. Auf Wunsch kommt es auf Ihren Kompost.' },
+        { q: 'Wann kommt ihr, wenn es geschneit hat?', a: 'Nach der Schule, am Wochenende und in den Ferien. Frühmorgens vor der Schule schaffen wir es leider nicht. Für den Gehweg vor sieben Uhr brauchen Sie also eine andere Lösung.' },
+        { q: 'Wie alt seid ihr?', a: 'Wir sind beide 15 und gehen noch zur Schule.' },
+        { q: 'Wie bezahlt man?', a: 'Nach getaner Arbeit, bar oder per Überweisung. Beim Abo einmal im Monat.' },
+        { q: 'Muss ich zu Hause sein?', a: 'Nein. Wenn der Garten zugänglich ist, reicht eine kurze Absprache vorher.' }
+      ],
+      fName: this.state.fName, fTel: this.state.fTel, fArt: this.state.fArt, fOrt: this.state.fOrt, fMsg: this.state.fMsg,
+      setName: (e) => this.setState({ fName: e.target.value }),
+      setTel: (e) => this.setState({ fTel: e.target.value }),
+      setArt: (e) => this.setState({ fArt: e.target.value }),
+      setOrt: (e) => this.setState({ fOrt: e.target.value }),
+      setMsg: (e) => this.setState({ fMsg: e.target.value }),
+      mailHref: 'mailto:david.leo.okon@gmail.com?subject=' + encodeURIComponent('Anfrage: ' + this.state.fArt) + '&body=' + encodeURIComponent(this.msgText()),
+      waHref: 'https://wa.me/4915781934604?text=' + encodeURIComponent(this.msgText())
+    };
+  }
+}
+document.addEventListener('alpine:init', () => {
+  const comp = new Component({});
+  Alpine.data('site', () => ({
+    st: comp.state,
+    v: (comp.setState = (o) => Object.assign(comp.state, o), comp.renderVals()),
+    init() {
+      comp.state = this.st;
+      comp.setState = (o) => Object.assign(this.st, o);
+      Alpine.effect(() => { comp.state = this.st; this.v = comp.renderVals(); });
+    }
+  }));
+});
+</script>
+<script defer src="alpine.min.js"></script>
+</body>
+</html>
