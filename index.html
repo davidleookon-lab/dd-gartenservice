@@ -165,7 +165,19 @@ D&amp;D Gartenservice
 <div style="flex: 2 1 520px; min-width: 0">
 <div style="position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #bfe0f0; box-shadow: 0 20px 40px rgba(0,0,0,.25)">
 <template x-if="v.isSummer"><div style="display: contents">
-<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vorher: verwilderter Garten mit hohem Gras, Unkraut und Laub" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nachher: gepflegter Garten mit gestreiftem Rasen, geschnittener Hecke und Blumenbeet" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<rect width="800" height="450" fill="#a9d2e6"></rect>
+<g fill="#c99a5b"><rect x="0" y="190" width="800" height="12"></rect><rect x="0" y="240" width="800" height="10"></rect></g>
+<g fill="#d9ad6c"><rect x="20" y="160" width="26" height="130" rx="4"></rect><rect x="120" y="160" width="26" height="130" rx="4"></rect><rect x="220" y="160" width="26" height="130" rx="4"></rect><rect x="320" y="160" width="26" height="130" rx="4"></rect><rect x="420" y="160" width="26" height="130" rx="4"></rect><rect x="520" y="160" width="26" height="130" rx="4"></rect><rect x="620" y="160" width="26" height="130" rx="4"></rect><rect x="720" y="160" width="26" height="130" rx="4"></rect></g>
+<rect x="500" y="130" width="300" height="164" rx="18" fill="#3a7d3c"></rect>
+<rect x="500" y="130" width="300" height="26" rx="13" fill="#4a9447"></rect>
+<path d="M0 290 H800 V450 H0Z" fill="#7cc04a"></path>
+<g fill="#93d260"><path d="M0 290 H90 L60 450 H0Z"></path><path d="M180 290 H270 L250 450 H160Z"></path><path d="M360 290 H450 L440 450 H350Z"></path><path d="M540 290 H630 L630 450 H540Z"></path><path d="M720 290 H800 V450 H730Z"></path></g>
+<path d="M0 290 H800 V302 H0Z" fill="#6b4226"></path>
+<g><circle cx="40" cy="282" r="10" fill="#d94f70"></circle><circle cx="80" cy="276" r="10" fill="#f2b705"></circle><circle cx="120" cy="282" r="10" fill="#ffffff"></circle><circle cx="160" cy="276" r="10" fill="#d94f70"></circle><circle cx="200" cy="282" r="10" fill="#f2b705"></circle><circle cx="240" cy="276" r="10" fill="#ffffff"></circle><circle cx="280" cy="282" r="10" fill="#d94f70"></circle><circle cx="320" cy="276" r="10" fill="#f2b705"></circle><circle cx="360" cy="282" r="10" fill="#ffffff"></circle><circle cx="400" cy="276" r="10" fill="#d94f70"></circle><circle cx="440" cy="282" r="10" fill="#f2b705"></circle></g>
+<g fill="#c9c2b0"><ellipse cx="300" cy="340" rx="34" ry="12"></ellipse><ellipse cx="350" cy="378" rx="34" ry="12"></ellipse><ellipse cx="400" cy="420" rx="34" ry="12"></ellipse></g>
+</svg>
+<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vorher: verwilderter Garten mit hohem Gras, Unkraut und Laub" :style="`position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: inset(0 0 0 ${v.split}%)`">
 <rect width="800" height="450" fill="#a9d2e6"></rect>
 <g fill="#c99a5b"><rect x="0" y="190" width="800" height="12"></rect><rect x="0" y="240" width="800" height="10"></rect></g>
 <g fill="#d9ad6c"><rect x="20" y="160" width="26" height="130" rx="4"></rect><rect x="120" y="170" width="26" height="120" rx="4"></rect><rect x="220" y="158" width="26" height="132" rx="4"></rect><rect x="320" y="176" width="26" height="114" rx="4" transform="rotate(6 333 290)"></rect><rect x="420" y="160" width="26" height="130" rx="4"></rect><rect x="520" y="168" width="26" height="122" rx="4"></rect><rect x="620" y="160" width="26" height="130" rx="4" transform="rotate(-5 633 290)"></rect><rect x="720" y="166" width="26" height="124" rx="4"></rect></g>
@@ -178,43 +190,9 @@ D&amp;D Gartenservice
 <g fill="#f2d33a"><circle cx="70" cy="250" r="9"></circle><circle cx="230" cy="236" r="9"></circle><circle cx="380" cy="256" r="9"></circle><circle cx="500" cy="240" r="9"></circle></g>
 <path d="M300 400 l40 -24 l26 30 l-36 22Z" fill="#8a8f94"></path><ellipse cx="330" cy="420" rx="22" ry="8" fill="#6a7076"></ellipse>
 </svg>
-<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nachher: gepflegter Garten mit gestreiftem Rasen, geschnittener Hecke und Blumenbeet" :style="`position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: inset(0 0 0 ${v.split}%)`">
-<rect width="800" height="450" fill="#a9d2e6"></rect>
-<g fill="#c99a5b"><rect x="0" y="190" width="800" height="12"></rect><rect x="0" y="240" width="800" height="10"></rect></g>
-<g fill="#d9ad6c"><rect x="20" y="160" width="26" height="130" rx="4"></rect><rect x="120" y="160" width="26" height="130" rx="4"></rect><rect x="220" y="160" width="26" height="130" rx="4"></rect><rect x="320" y="160" width="26" height="130" rx="4"></rect><rect x="420" y="160" width="26" height="130" rx="4"></rect><rect x="520" y="160" width="26" height="130" rx="4"></rect><rect x="620" y="160" width="26" height="130" rx="4"></rect><rect x="720" y="160" width="26" height="130" rx="4"></rect></g>
-<rect x="500" y="130" width="300" height="164" rx="18" fill="#3a7d3c"></rect>
-<rect x="500" y="130" width="300" height="26" rx="13" fill="#4a9447"></rect>
-<path d="M0 290 H800 V450 H0Z" fill="#7cc04a"></path>
-<g fill="#93d260"><path d="M0 290 H90 L60 450 H0Z"></path><path d="M180 290 H270 L250 450 H160Z"></path><path d="M360 290 H450 L440 450 H350Z"></path><path d="M540 290 H630 L630 450 H540Z"></path><path d="M720 290 H800 V450 H730Z"></path></g>
-<path d="M0 290 H800 V302 H0Z" fill="#6b4226"></path>
-<g><circle cx="40" cy="282" r="10" fill="#d94f70"></circle><circle cx="80" cy="276" r="10" fill="#f2b705"></circle><circle cx="120" cy="282" r="10" fill="#ffffff"></circle><circle cx="160" cy="276" r="10" fill="#d94f70"></circle><circle cx="200" cy="282" r="10" fill="#f2b705"></circle><circle cx="240" cy="276" r="10" fill="#ffffff"></circle><circle cx="280" cy="282" r="10" fill="#d94f70"></circle><circle cx="320" cy="276" r="10" fill="#f2b705"></circle><circle cx="360" cy="282" r="10" fill="#ffffff"></circle><circle cx="400" cy="276" r="10" fill="#d94f70"></circle><circle cx="440" cy="282" r="10" fill="#f2b705"></circle></g>
-<g fill="#c9c2b0"><ellipse cx="300" cy="340" rx="34" ry="12"></ellipse><ellipse cx="350" cy="378" rx="34" ry="12"></ellipse><ellipse cx="400" cy="420" rx="34" ry="12"></ellipse></g>
-</svg>
 </div></template>
 <template x-if="v.isWinter"><div style="display: contents">
-<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vorher: Einfahrt und Weg tief verschneit, Garage zugeschneit" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
-<rect width="800" height="450" fill="#c9d8e3"></rect>
-<rect y="0" width="800" height="200" fill="#b3c7d6"></rect>
-<g><path d="M470 110 L600 50 L730 110 Z" fill="#7a4b3a"></path><path d="M462 112 L600 46 L738 112 L728 118 L600 58 L472 118 Z" fill="#ffffff"></path>
-<rect x="485" y="112" width="230" height="138" fill="#e9dcc4"></rect>
-<rect x="505" y="135" width="44" height="40" fill="#f6d77a" stroke="#6b4226" stroke-width="4"></rect>
-<rect x="650" y="135" width="44" height="40" fill="#f6d77a" stroke="#6b4226" stroke-width="4"></rect>
-<rect x="562" y="160" width="76" height="90" fill="#8a9aa6" stroke="#5d6b74" stroke-width="3"></rect>
-<path d="M562 178h76M562 196h76M562 214h76M562 232h76" stroke="#6f7f8a" stroke-width="2"></path>
-<rect x="640" y="70" width="18" height="40" fill="#7a4b3a"></rect><rect x="636" y="64" width="26" height="9" rx="4" fill="#ffffff"></rect></g>
-<g><rect x="120" y="120" width="16" height="130" fill="#6b4226"></rect><path d="M128 40 L70 140 L186 140 Z" fill="#2f6b3a"></path><path d="M128 40 L92 102 L164 102 Z" fill="#3a7d3c"></path><path d="M100 104 Q128 92 158 104 L152 112 Q128 102 104 112 Z" fill="#ffffff"></path><path d="M80 138 Q128 124 176 138 L170 146 Q128 134 86 146 Z" fill="#ffffff"></path><path d="M112 58 Q128 48 144 58 L140 66 Q128 58 116 66 Z" fill="#ffffff"></path></g>
-<g fill="#ffffff" stroke="#d4dde4" stroke-width="2"><rect x="0" y="225" width="440" height="10" rx="3"></rect><path d="M20 250V212M60 250V212M100 250V212M180 250V212M220 250V212M260 250V212M300 250V212M340 250V212M380 250V212M420 250V212"></path></g>
-<path d="M0 250 H800 V450 H0 Z" fill="#f4f7fa"></path>
-<path d="M0 270 Q120 258 240 268 T480 262 T800 268" stroke="#dfe7ee" stroke-width="5" fill="none"></path>
-<path d="M0 330 Q160 316 300 328 T800 322" stroke="#dfe7ee" stroke-width="5" fill="none"></path>
-<path d="M560 250 L640 250 L800 450 L330 450 Z" fill="#ffffff"></path>
-<path d="M545 252 Q600 238 655 252 L690 300 Q600 282 510 300 Z" fill="#eef3f7"></path>
-<path d="M470 360 Q560 334 650 352 Q720 340 790 362 L800 450 L330 450 Q380 372 470 360 Z" fill="#e8eef3"></path>
-<path d="M562 250 h76 v-14 Q600 228 562 236 Z" fill="#ffffff"></path>
-<g fill="#cfd9e1"><ellipse cx="520" cy="410" rx="10" ry="5"></ellipse><ellipse cx="560" cy="380" rx="9" ry="4"></ellipse><ellipse cx="610" cy="350" rx="8" ry="4"></ellipse><ellipse cx="650" cy="322" rx="7" ry="3"></ellipse></g>
-<g fill="#ffffff"><circle cx="60" cy="40" r="4"></circle><circle cx="210" cy="80" r="3"></circle><circle cx="330" cy="30" r="4"></circle><circle cx="400" cy="150" r="3"></circle><circle cx="760" cy="60" r="4"></circle><circle cx="250" cy="190" r="3"></circle><circle cx="700" cy="200" r="3"></circle><circle cx="30" cy="170" r="3"></circle><circle cx="450" cy="70" r="3"></circle></g>
-</svg>
-<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nachher: Einfahrt freigeräumt und gestreut, Schnee am Rand aufgehäuft, Schaufel lehnt am Haus" :style="`position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: inset(0 0 0 ${v.split}%)`">
+<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nachher: Einfahrt freigeräumt und gestreut, Schnee am Rand aufgehäuft, Schaufel lehnt am Haus" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
 <rect width="800" height="450" fill="#c9d8e3"></rect>
 <rect y="0" width="800" height="200" fill="#b3c7d6"></rect>
 <g><path d="M470 110 L600 50 L730 110 Z" fill="#7a4b3a"></path><path d="M462 112 L600 46 L738 112 L728 118 L600 58 L472 118 Z" fill="#ffffff"></path>
@@ -237,14 +215,36 @@ D&amp;D Gartenservice
 <ellipse cx="350" cy="420" rx="60" ry="26" fill="#ffffff"></ellipse><ellipse cx="770" cy="412" rx="50" ry="24" fill="#ffffff"></ellipse>
 <g transform="translate(720 168) rotate(12)"><rect x="0" y="0" width="6" height="70" rx="3" fill="#6b4226"></rect><path d="M-14 68 h34 l-4 26 h-26 Z" fill="#d63a2a"></path><rect x="-6" y="-6" width="18" height="6" rx="3" fill="#1b2a1e"></rect></g>
 </svg>
+<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vorher: Einfahrt und Weg tief verschneit, Garage zugeschneit" :style="`position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: inset(0 0 0 ${v.split}%)`">
+<rect width="800" height="450" fill="#c9d8e3"></rect>
+<rect y="0" width="800" height="200" fill="#b3c7d6"></rect>
+<g><path d="M470 110 L600 50 L730 110 Z" fill="#7a4b3a"></path><path d="M462 112 L600 46 L738 112 L728 118 L600 58 L472 118 Z" fill="#ffffff"></path>
+<rect x="485" y="112" width="230" height="138" fill="#e9dcc4"></rect>
+<rect x="505" y="135" width="44" height="40" fill="#f6d77a" stroke="#6b4226" stroke-width="4"></rect>
+<rect x="650" y="135" width="44" height="40" fill="#f6d77a" stroke="#6b4226" stroke-width="4"></rect>
+<rect x="562" y="160" width="76" height="90" fill="#8a9aa6" stroke="#5d6b74" stroke-width="3"></rect>
+<path d="M562 178h76M562 196h76M562 214h76M562 232h76" stroke="#6f7f8a" stroke-width="2"></path>
+<rect x="640" y="70" width="18" height="40" fill="#7a4b3a"></rect><rect x="636" y="64" width="26" height="9" rx="4" fill="#ffffff"></rect></g>
+<g><rect x="120" y="120" width="16" height="130" fill="#6b4226"></rect><path d="M128 40 L70 140 L186 140 Z" fill="#2f6b3a"></path><path d="M128 40 L92 102 L164 102 Z" fill="#3a7d3c"></path><path d="M100 104 Q128 92 158 104 L152 112 Q128 102 104 112 Z" fill="#ffffff"></path><path d="M80 138 Q128 124 176 138 L170 146 Q128 134 86 146 Z" fill="#ffffff"></path><path d="M112 58 Q128 48 144 58 L140 66 Q128 58 116 66 Z" fill="#ffffff"></path></g>
+<g fill="#ffffff" stroke="#d4dde4" stroke-width="2"><rect x="0" y="225" width="440" height="10" rx="3"></rect><path d="M20 250V212M60 250V212M100 250V212M180 250V212M220 250V212M260 250V212M300 250V212M340 250V212M380 250V212M420 250V212"></path></g>
+<path d="M0 250 H800 V450 H0 Z" fill="#f4f7fa"></path>
+<path d="M0 270 Q120 258 240 268 T480 262 T800 268" stroke="#dfe7ee" stroke-width="5" fill="none"></path>
+<path d="M0 330 Q160 316 300 328 T800 322" stroke="#dfe7ee" stroke-width="5" fill="none"></path>
+<path d="M560 250 L640 250 L800 450 L330 450 Z" fill="#ffffff"></path>
+<path d="M545 252 Q600 238 655 252 L690 300 Q600 282 510 300 Z" fill="#eef3f7"></path>
+<path d="M470 360 Q560 334 650 352 Q720 340 790 362 L800 450 L330 450 Q380 372 470 360 Z" fill="#e8eef3"></path>
+<path d="M562 250 h76 v-14 Q600 228 562 236 Z" fill="#ffffff"></path>
+<g fill="#cfd9e1"><ellipse cx="520" cy="410" rx="10" ry="5"></ellipse><ellipse cx="560" cy="380" rx="9" ry="4"></ellipse><ellipse cx="610" cy="350" rx="8" ry="4"></ellipse><ellipse cx="650" cy="322" rx="7" ry="3"></ellipse></g>
+<g fill="#ffffff"><circle cx="60" cy="40" r="4"></circle><circle cx="210" cy="80" r="3"></circle><circle cx="330" cy="30" r="4"></circle><circle cx="400" cy="150" r="3"></circle><circle cx="760" cy="60" r="4"></circle><circle cx="250" cy="190" r="3"></circle><circle cx="700" cy="200" r="3"></circle><circle cx="30" cy="170" r="3"></circle><circle cx="450" cy="70" r="3"></circle></g>
+</svg>
 </div></template>
 <div aria-hidden="true" :style="`position: absolute; top: 0; bottom: 0; left: ${v.split}%; width: 4px; margin-left: -2px; background: #ffffff; pointer-events: none`">
 <div style="position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #a6d46a; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.3)">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1b2a1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg>
 </div>
 </div>
-<span style="position: absolute; top: 14px; left: 14px; background: rgba(27,42,30,.8); color: #ffffff; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 10px; pointer-events: none">Vorher</span>
-<span style="position: absolute; top: 14px; right: 14px; background: #a6d46a; color: #1b2a1e; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 10px; pointer-events: none">Nachher</span>
+<span style="position: absolute; top: 14px; left: 14px; background: #a6d46a; color: #1b2a1e; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 10px; pointer-events: none">Nachher</span>
+<span style="position: absolute; top: 14px; right: 14px; background: rgba(27,42,30,.8); color: #ffffff; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 10px; pointer-events: none">Vorher</span>
 <input id="vn-regler" type="range" min="0" max="100" :value="v.split" @input="v.setSplit($event)" aria-label="Vorher und Nachher vergleichen" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize" />
 </div>
 </div>
@@ -477,7 +477,7 @@ class Component extends DCLogic {
       cardBg: w ? '#2a5a2b' : '#ffffff',
       cardLine: w ? '#3f7140' : '#dcd6c3',
       vnTitle: w ? 'Aus Schneechaos wird ein freier Weg' : 'Aus Wildwuchs wird ein Garten',
-      vnIntro: w ? 'Zieh den Regler nach links und rechts und schieb den Schnee weg. So sieht die Einfahrt aus, bevor wir kommen, und so, wenn wir fertig sind.' : 'Zieh den Regler nach links und rechts. So sieht es aus, bevor wir kommen, und so, wenn wir fertig sind.',
+      vnIntro: w ? 'Zieh den Regler nach links und rechts und schieb den Schnee weg. Je weiter du nach rechts ziehst, desto mehr ist geräumt.' : 'Zieh den Regler nach links und rechts. Rechts siehst du, wie es vorher aussieht, links, wenn wir fertig sind.',
       vnPoints: w ? ['Einfahrt und Gehweg freigeschaufelt', 'Splitt gestreut, damit niemand ausrutscht', 'Schnee ordentlich am Rand aufgehäuft'] : ['Rasen auf gleiche Höhe, Kanten gestochen', 'Hecke in Form geschnitten', 'Laub, Unkraut und Gerümpel weg'],
       svcTitle: w ? 'Auch im Winter für Sie da' : 'Was wir für Ihren Garten tun',
       svcIntro: w ? 'Wenn es schneit, kommen wir mit Schaufel und Streugut. Vorher machen wir den Garten winterfest.' : 'Einmal richtig aufräumen oder die ganze Saison über regelmäßig pflegen.',
